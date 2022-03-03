@@ -1,15 +1,18 @@
 Welcome to the func_processing wiki!
 
-General Structure
+Main pages:
 
-Getting Started
+* [General Structure](https://github.com/emu-project/func_processing/wiki/General-Structure)
 
-Read about:
+* [Getting Started](https://github.com/emu-project/func_processing/wiki/Getting-Started)
 
-CLI
 
-Logs
+Detailed pages:
 
-Resources
+* CLI
 
-Workflow
+* Logs
+
+* Resources
+
+* Workflow
