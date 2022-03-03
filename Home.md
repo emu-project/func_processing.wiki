@@ -1,4 +1,4 @@
-Welcome to the func_processing wiki!
+Under construction. Welcome to the func_processing wiki!
 
 Main pages:
 
