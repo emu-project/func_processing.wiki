@@ -12,10 +12,13 @@ Likewise, a unique workflow module exists for each type of analysis. For example
 Users can control the workflow package, and therefore the various resources, via cli scripts. A set of scripts are supplied for the various types of analyses currently supported. These scripts utilize the output of checks.py (logs/completed_preprocessing.tsv) to determine which subjects need which files; this dependency was made so files could be moved from the HPC to local storage. The script checks.py can be used both locally and remotely, and should be run to update the referenced log before every cli script execution. **That is, run checks.py before each new batch!** Finally, note that checks.py requires internet connectivity.
 
 # Automation
-Batches of jobs, via cli, can be scheduled via scripts in cron. These are currently outdated but left as examples.
+Batches of jobs can be scheduled via scripts in cron, which will control cli. These are currently outdated but left as examples.
 
 # Quality Checks
 Files and scripts needed for tests and quality checks are found in tests and qc, respectively. The tests directory is outdated. Future unit and workflow tests should go here. Quality checks (qc) were used in pipeline validation, and also supply an example of how a non-default deconvolution could be employed.
 
 # Docker Files
 Some resources require docker/singularity images (such as resources.ashs.hippseg). The dockerfile used to create the image, and any scripts that serve as a resource/entrypoint in the image are kept here for transparency.
+
+# Documentation
+The numpy docstring format is employed in all scripts, and sphinx, via napoleon, is used to generate documentation files in docs. Some modules of extra formatting that may not entirely comply to numpy format, this is for compatibility with sphinx-readthedocs.io generation.
