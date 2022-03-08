@@ -28,3 +28,10 @@ Output can be found in three locations, according to whether it comes from the c
 1. Output from cli/script.py will be located in a user-specified location, the examples use the logs directory. This is controlled by the sbatch submission command.
 1. Output of the parent job (p1234) will be written to slurm_out directory, most likely located in /scratch/madlab/McMakin_EMUR01/derivatives/<foo>. Here, stdout/err of the workflow, as well as the generated python workflow script will be written to a time-stamped directory. This is controlled via the "slurm_dir" variable in main() of cli/script.py.
 1. Output from child jobs (1234name) will be written to an sbatch_out location, most likely in /scratch/madlab/McMakin_EMUR01/derivatives/<foo>/sub-1234/ses-S?/sbatch_out. This is controlled by resources.afni.submit.submit_hpc_sbatch.
+
+# Step Three: Check output
+For individual subject workflows, intermediates are written to /scratch on the HPC when using default options. If all assertion checks pass, certain files will then be copied to the main project directory and the directories removed from /scratch. This is controlled by the "submit_jobs" function in cli/script.py.
+
+Group-level jobs (afni_[task|resting]_group.py) have output written directly to the main project directory.
+
+If assertion checks do not pass, check stdout/err in locations described above. Output from the parent job (number 2 above) should point to the resource module that failed (e.g. AssertionError some file not found: check resources.afni.foo.bar).
