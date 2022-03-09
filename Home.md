@@ -13,7 +13,7 @@ Under construction.
 
 * CLI
 
-* Logs
+* [Logs](https://github.com/emu-project/func_processing/wiki/Logs)
 
 * Resources
 
