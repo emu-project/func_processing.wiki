@@ -1,7 +1,7 @@
 Under construction. Description of CLI scripts.
 
 # Description
-The cli section is the entrypoint for those who wish to control the workflows (and therefore the resources) from the command line. Each script (save one) corresponds to a separate pipeline, will self orient, and submit a specified number of jobs to the slurm scheduler.
+The cli section is the entrypoint for those who wish to control the workflows (and therefore the resources) from the command line. Each script (save one) corresponds to a separate pipeline, will self orient, and submit a specified number of jobs to the slurm scheduler. For each of the pipeline scripts, a scheduled coordinator job determines which participants to submit work for, and then a parent job is submitted for each subject that meets the criteria. A default number of participants (n=8) are submitted at a time, to avoid hogging resources.
 
 # Checks - checks.py
 Rather than corresponding to a dedicated pipeline, checks.py is a preparatory script. This script will check the state of the specified project directory against a dictionary of expected files in order to generate logs/completed_preprocessing.tsv. The remaining scripts orient with tsv output. The checks.py script is written to be executed both locally, to index data found on the NAS, and remotely, to index data found on the HPC. Each execution initiates a git pull, then the completed_preprocessing.tsv is updated, and the script concludes with a git commit and push. In this way, the GitHub repo can serve as the go-between for the NAS and HPC. The value of each cell is the timestamp from when the detected file was generated.
@@ -24,6 +24,20 @@ Controlling automated segmentations of hippocampal subfields (ASHS) is accomplis
 
 * First, this script will read in logs/completed_preprocessing.tsv and from that dataframe make a list of potential subjects.
 * Second, it will search through those potential subjects for (a) those who have a blank field in the log, and (b) have both T1- and T2-weighted files in the project "dset" directory.
-* Third, for each subject in a batch of size N (default=8), the script will then submit a workflow.control_ashs. This is accomplished via the submit_jobs function.
+* Third, for each subject in a batch of size N, the script will then submit a workflow.control_ashs. This is accomplished via the submit_jobs function.
 
 A singularity image of [this container](https://hub.docker.com/r/nmuncy/ashs) is required, as are the location of a set of ASHS atlases.
+
+## Usage
+Submit an sbatch job, capture the stdout/err in logs. Passing the path to the code directory is required.
+
+`code_dir="$(dirname "$(pwd)")"
+sbatch --job-name=runAshs \
+    --output=${code_dir}/logs/runAshs_log \
+    --mem-per-cpu=4000 \
+    --partition=IB_44C_512G \
+    --account=iacc_madlab \
+    --qos=pq_madlab \
+    ashs.py \
+    -c $code_dir \
+    -s /path/to/ashs_latest.simg`
