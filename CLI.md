@@ -31,7 +31,9 @@ A singularity image of [this container](https://hub.docker.com/r/nmuncy/ashs) is
 ## Usage
 Submit an sbatch job, capture the stdout/err in logs. Passing the path to the code directory is required.
 
-`code_dir="$(dirname "$(pwd)")"
+```
+code_dir="$(dirname "$(pwd)")"
+
 sbatch --job-name=runAshs \
     --output=${code_dir}/logs/runAshs_log \
     --mem-per-cpu=4000 \
@@ -40,4 +42,5 @@ sbatch --job-name=runAshs \
     --qos=pq_madlab \
     ashs.py \
     -c $code_dir \
-    -s /path/to/ashs_latest.simg`
+    -s /path/to/ashs_latest.simg
+```
