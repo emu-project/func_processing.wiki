@@ -5,13 +5,13 @@ ASHS and reface modules/pipelines are simply a call for their respective resourc
 
 Detailed descriptions are available [here](https://func-processing.readthedocs.io/en/latest/), assuming sphinx is cooperative.
 
-# ASHS workflow: control_ashs
-Automated segmentation of hippocampal subfields for a single subject is controlled by control_ashs.control_hippseg. While not interacting with EPI data, these masks will likely be used to target HC subfield regions for functional analyses. Requires a singularity image of [this container](https://hub.docker.com/r/nmuncy/ashs).
+# ASHS workflow: `control_ashs`
+Automated segmentation of hippocampal subfields for a single subject is controlled by `control_ashs.control_hippseg`. While not interacting with EPI data, these masks will likely be used to target HC subfield regions for functional analyses. Requires a singularity image of [this container](https://hub.docker.com/r/nmuncy/ashs).
 
-# Reface workflow: control_reface
+# Reface workflow: `control_reface`
 This workflow supports defacing, refacing (default), or reface_plus (so special) of T1w files. We currently do not incorporate de/re/plus facing in our pre-processing pipelines, hence the separate workflow, but reface T1w files for NDA hosting.
 
-# AFNI workflow: control_afni
+# AFNI workflow: `control_afni`
 A number of AFNI-based pipelines are available in this workflow module, both for single-subject and group-level analyses and also for task-based and resting state analyses. The various pipelines use fMRIprep to do the initial pre-processing, but then AFNI takes over for some additional steps in preparation for the AFNI-based deconvolution. BIDS formatting and file names are assumed and largely employed, but some reversion to AFNI naming convention occurs.
 
 The various AFNI functions operate by creating, passing, and updating a dictionary (afni_data) between the various modules. This dictionary employs a {key: file_path} format (e.g. struct-t1: /path/to/subj/t1.nii.gz), and it is via this dictionary that the various modules will orient to required files. Required afni_data keys are specified in the docstrings for each module.
