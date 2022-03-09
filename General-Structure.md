@@ -23,4 +23,4 @@ Some resources require docker/singularity images (such as `resources.ashs.hippse
 # Documentation
 The numpy docstring format is employed in all scripts, and sphinx, via napoleon, is used to generate documentation files in docs. Some modules have extra formatting that may not entirely comply to numpy format, this is for compatibility with sphinx-readthedocs.io generation.
 
-Every `cli` script also contains a "\_\_doc\_\_" docstring which contains usage examples, and many scripts and modules contain default arguments. Help is accessible via `python foo.py` for `cli` scripts, or `help(module_name)`.
+Every `cli` script also contains a `__doc__` docstring which contains usage examples, and many scripts and modules contain default arguments. Help is accessible via `python foo.py` for `cli` scripts, or `help(module_name)`.
