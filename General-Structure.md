@@ -21,6 +21,6 @@ Files and scripts needed for tests and quality checks are found in `tests` and `
 Some resources require docker/singularity images (such as `resources.ashs.hippseg`). The dockerfile used to create the image, and any scripts that serve as a resource/entrypoint in the image are kept in `dockerfiles` so this project is self-contained.
 
 # Documentation
-The numpy docstring format is employed in all scripts, and sphinx, via napoleon, is used to generate documentation files in docs. Some modules have extra formatting that may not entirely comply to numpy format, this is for compatibility with sphinx-readthedocs.io generation.
+The [numpy docstring format](https://numpydoc.readthedocs.io/en/latest/format.html) utilizing a [flake8 linter](https://pypi.org/project/flake8/) is employed in all scripts, and [sphinx's](https://www.sphinx-doc.org/en/master/), via [napoleon](https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html), is used to generate documentation files in `docs`. Some modules have extra formatting that may not entirely comply to numpy format, this is for compatibility with sphinx-readthedocs.io generation.
 
 Every `cli` script also contains a `__doc__` docstring which contains usage examples, and many scripts and modules contain default arguments. Help is accessible via `python foo.py` for `cli` scripts, or `help(module_name)`.
