@@ -69,3 +69,13 @@ sbatch --job-name=runReface \
     reface.py \
     -c $code_dir
 ```
+
+# AFNI subject task - afni_task_subj.py
+Extra pre-processing steps not done by fMRIprep, as well as a setup for an AFNI-style deconvolution, are conducted by `afni_task_subj.py`. Steps are as follow:
+
+* First, this script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
+* Second, determine which potential subjects have a T1-weighted file but not a refaced file.
+* Third, determine whether a `decon_plan` has been supplied, and if so read in the json
+* Fourth, determine which subjects are missing an eroded white matter mask, session-task intersection mask, session-task scaled files, and/or the intended deconvolution file.
+* Fifth, for each subject in a batch of size N, the script will then submit a `workflow.control_afni.control_preproc` to build `afni_data`, and also `workflow.control_afni.control_deconvolution`. This is accomplished via the `submit_jobs` function.
+* Sixth, certain output is saved to project directory `derivatives/afni`, and housekeeping is conducted (see `submit_jobs`).
