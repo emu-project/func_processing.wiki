@@ -20,11 +20,12 @@ Usage ought to be quite simple, the only required argument `[-t]` needing a pers
 `python checks.py -t $TOKEN_GITHUB_EMU`
 
 # ASHS - `ashs.py`
-Controlling automated segmentations of hippocampal subfields (ASHS) is accomplished through ashs.py.
+Controlling automated segmentations of hippocampal subfields (ASHS) is accomplished through `ashs.py`.
 
 * First, this script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
 * Second, it will search through those potential subjects for (a) those who have a blank field in the log, and (b) have both T1- and T2-weighted files in the project "dset" directory.
 * Third, for each subject in a batch of size N, the script will then submit a `workflow.control_ashs`. This is accomplished via the `submit_jobs` function.
+* Fourth, output is saved to project directory `derivatives/ashs`.
 
 A singularity image of [this container](https://hub.docker.com/r/nmuncy/ashs) is required, as are the location of a set of ASHS atlases.
 
@@ -44,3 +45,11 @@ sbatch --job-name=runAshs \
     -c $code_dir \
     -s /path/to/ashs_latest.simg
 ```
+
+# Refacing - `reface.py`
+Controlling AFNI's `@afni_refacer_run` is accomplished through `reface.py`. All refacing methods (deface, reface, reface_plus) are supported via the `method` option (default=reface). The works steps are as follows:
+
+* First, this script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
+* Second, determine which potential subjects have a T1-weighted file but not a refaced file.
+* Third, for each subject in a batch of size N, the script will then submit a `workflow.control_reface`. This is accomplished via the `submit_jobs` function.
+* Fourth, output is saved to project directory `derivatives/<reface>`.
