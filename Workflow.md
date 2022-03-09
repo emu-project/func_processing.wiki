@@ -34,3 +34,6 @@ The bolus of the resting state pipeline involves setting up for and projecting a
 A seed-based correlation matrix (Z-transformed) will be generated from the projected regression matrix above. Currently only a coordinate-based seed is supported, but resources.afni.process.resting_seed could be update to accept an ROI mask.
 
 ## Resting group analysis: control_resting_group
+First a group gray matter intersection mask is constructed. This is the product of (a) every participants EPI-T1w intersection mask with (b) a template gray matter mask. This helps constrain analyses to only gray matter regions for which meaningful signal exists across all participants.
+
+Next, an "A vs not-A" test is conducted via 3dttest++ (using the ETAC updates). This will test at various p-values and conduct noise simulations to arrive at the ideal FWE=0.05. Recommendations are to let ETAC manage blurring, so if you follow this don't blur as part of the pre-processing. Updates to resource.afni.group.resting_etac could update this test for other hypotheses.
