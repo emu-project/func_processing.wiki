@@ -3,7 +3,7 @@ Under construction. Description of CLI scripts.
 # Description
 The `cli` section is the entrypoint for those who wish to control the workflows (and therefore the resources) from the command line. Each script (save one) corresponds to a separate pipeline, will self orient, and submit a specified number of jobs to the `slurm` scheduler. For each of the pipeline scripts, a scheduled coordinator job determines which participants to submit work for, and then a parent job is submitted for each subject that meets the criteria. A default number of participants (n=8) are submitted at a time, to avoid hogging resources.
 
-# Checks - `checks.py`
+# Checks - checks.py
 Rather than corresponding to a dedicated pipeline, `checks.py` is a preparatory script. This script will check the state of the specified project directory against a dictionary of expected files in order to generate `logs/completed_preprocessing.tsv`. The remaining scripts orient with tsv output. `checks.py` is written to be executed both locally, to index data found on the NAS, and remotely, to index data found on the HPC. Each execution initiates a `git pull`, then the completed_preprocessing.tsv is updated, and the script concludes with a `git commit and push`. In this way, the GitHub repo can serve as the go-between for the NAS and HPC. The value of each cell is the timestamp from when the detected file was generated.
 
 `checks.py` only orients to participants who have not been excluded or withdrawn, according to `github.com/emu-project/data_pulling/data_pulling/data/pseudo_guid_list.csv`. This was decided instead of orienting to all subjects in a certain directory, say BIDS/dset, to help make sure that only consented data is included in analyses. Given the note below, `logs/completed_preprocessing` should be regenerated periodically to make sure that current consent is reflected in this document.
@@ -19,7 +19,7 @@ Usage ought to be quite simple, the only required argument `[-t]` needing a pers
 
 `python checks.py -t $TOKEN_GITHUB_EMU`
 
-# ASHS - `ashs.py`
+# ASHS - ashs.py
 Controlling automated segmentations of hippocampal subfields (ASHS) is accomplished through `ashs.py`.
 
 * First, this script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
@@ -46,7 +46,7 @@ sbatch --job-name=runAshs \
     -s /path/to/ashs_latest.simg
 ```
 
-# Refacing - `reface.py`
+# Refacing - reface.py
 Controlling AFNI's `@afni_refacer_run` is accomplished through `reface.py`. All refacing methods (deface, reface, reface_plus) are supported via the `method` option (default=reface). The works steps are as follows:
 
 * First, this script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
