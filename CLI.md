@@ -53,3 +53,19 @@ Controlling AFNI's `@afni_refacer_run` is accomplished through `reface.py`. All 
 * Second, determine which potential subjects have a T1-weighted file but not a refaced file.
 * Third, for each subject in a batch of size N, the script will then submit a `workflow.control_reface`. This is accomplished via the `submit_jobs` function.
 * Fourth, output is saved to project directory `derivatives/<reface>`.
+
+## Usage
+Submit an sbatch job, capture the stdout/err in logs. Passing the path to the code directory is required.
+
+```
+code_dir="$(dirname "$(pwd)")"
+
+sbatch --job-name=runReface \
+    --output=${code_dir}/logs/runReface_log \
+    --mem-per-cpu=4000 \
+    --partition=IB_44C_512G \
+    --account=iacc_madlab \
+    --qos=pq_madlab \
+    reface.py \
+    -c $code_dir
+```
