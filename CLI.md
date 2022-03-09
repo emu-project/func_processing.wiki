@@ -1,5 +1,3 @@
-Under construction. Description of CLI scripts.
-
 # Description
 The `cli` section is the entrypoint for those who wish to control the workflows (and therefore the resources) from the command line. Each script (save one) corresponds to a separate pipeline, will self orient, and submit a specified number of jobs to the `slurm` scheduler. For each of the pipeline scripts, a scheduled coordinator job determines which participants to submit work for, and then a parent job is submitted for each subject that meets the criteria. A default number of participants (n=8) are submitted at a time, to avoid hogging resources.
 
@@ -127,7 +125,7 @@ sbatch --job-name=runAfniRest \
 ```
 
 # AFNI group task - afni_task_group.py
-Group pairwise comparisons are conducted via 3dttest++ implementation of Equitable Thresholding and Clustering. The steps employed are as follows:
+Group pairwise comparisons are conducted via 3dttest++ implementation of Equitable Thresholding and Clustering (ETAC). The steps employed are as follows:
 
 1. This script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
 1. Determine which subjects have both an EPI-anat intersection mask and a deconvolved file.
@@ -154,3 +152,29 @@ sbatch --job-name=runTaskGroup \
     -d decon_task-study_UniqueBehs_stats_REML+tlrc \
     -b neg neu
 ```
+
+# AFNI group resting - afni_resting_group.py
+Conduct and A vs not-A analysis via 3dttest++ ETAC methods. The steps employed are:
+
+1. This script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
+1. Determine which subjects have both an EPI-anat intersection mask and a Z-transformed file.
+1. Submit the group-level module `workflow.control_afni.control_resting_group`. This is accomplished via the `submit_jobs` function.
+1. Output is saved to project directory `derivatives/afni/analyses`.
+
+## Usage
+Submit an sbatch job, capture the stdout/err in logs. The `--blur` option should be identical to that used in `cli/afni_resting_subj.py`. Specifying the code directory and seed name (used to generate the Z-transformed matrix) is required.
+
+```
+code_dir="$(dirname "$(pwd)")"
+
+sbatch --job-name=runRSGroup \
+    --output=${code_dir}/logs/runAfniRestGroup_log \
+    --mem-per-cpu=4000 \
+    --partition=IB_44C_512G \
+    --account=iacc_madlab \
+    --qos=pq_madlab \
+    afni_resting_group.py \
+    -c $code_dir \
+    -s rPCC
+```
+Are you still awake?
