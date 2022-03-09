@@ -9,7 +9,7 @@ Likewise, a unique `workflow` module exists for each type of analysis. For examp
 Package documentation can be found [here](https://func-processing.readthedocs.io/en/latest/), assuming sphinx is cooperative.
 
 # User control
-Users can control the `workflow` package, and therefore the various resources, via command line interface (`cli`) scripts. A set of scripts are supplied for the various types of analyses currently supported. These scripts utilize the output of `checks.py` (logs/completed_preprocessing.tsv) to determine which subjects need which files; this dependency was made so files could be moved from the HPC to local storage. The script `checks.py` can be used both locally and remotely, and should be run to update the referenced log before every `cli` script execution. **That is, run `checks.py` before each new batch!** Finally, note that `checks.py` requires internet connectivity.
+Users can control the `workflow` package, and therefore the various resources, via command line interface (`cli`) scripts. A set of scripts are supplied for the various types of analyses currently supported. These scripts utilize the output of `checks.py` (`logs/completed_preprocessing.tsv`) to determine which subjects need which files; this dependency was made so files could be moved from the HPC to local storage. The script `checks.py` can be used both locally and remotely, and should be run to update the referenced log before every `cli` script execution. **That is, run `checks.py` before each new batch!** Finally, note that `checks.py` requires internet connectivity.
 
 # Automation
 Batches of jobs can be scheduled via scripts in `cron`, which will control `cli`. These are currently outdated but left as examples.
