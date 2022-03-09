@@ -15,4 +15,4 @@ Under construction.
 
 * Resources
 
-* Workflow
+* [Workflow](https://github.com/emu-project/func_processing/wiki/Workflow)
