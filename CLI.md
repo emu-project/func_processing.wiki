@@ -12,7 +12,18 @@ checks.py only orients to participants who have not been excluded or withdrawn, 
 
 Finally, as a special feature, the module resources.reports.check_complete.check_preproc can also be used to check if a single subject has all the required data. The report will be reflected in an updated logs/completed_preprocessing.tsv. Maybe this is useful?
 
+It is intended that this script is ran prior to each pipeline submission, and if updated records are required, it should again be executed once the submitted work has finished. As it requires an internet connection, use the login node if working on the HPC (it runs very lightly).
+
 ## Usage
 Usage ought to be quite simple, the only required argument [-t] needing a personal access token to github.com/emu-project (for cloning pseudo_guid_list.csv as well as managing logs/completed_preprocessing.tsv). It is recommended to set the PAT as a global variable in your environment for ease of use. The [-p] option will also be useful for deciding which directory to index.
 
 `python checks.py -t $TOKEN_GITHUB_EMU`
+
+# ASHS - ashs.py
+Controlling automated segmentations of hippocampal subfields (ASHS) is accomplished through ashs.py.
+
+* First, this script will read in logs/completed_preprocessing.tsv and from that dataframe make a list of potential subjects.
+* Second, it will search through those potential subjects for (a) those who have a blank field in the log, and (b) have both T1- and T2-weighted files in the project "dset" directory.
+* Third, for each subject in a batch of size N (default=8), the script will then submit a workflow.control_ashs. This is accomplished via the submit_jobs function.
+
+A singularity image of [this container](https://hub.docker.com/r/nmuncy/ashs) is required, as are the location of a set of ASHS atlases.
