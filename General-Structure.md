@@ -18,7 +18,7 @@ Batches of jobs can be scheduled via scripts in `cron`, which will control `cli`
 Files and scripts needed for tests and quality checks are found in `tests` and `qc`, respectively. The `tests` directory is outdated. Future unit and workflow tests should go here. Quality checks (`qc`) were used in pipeline validation, and also supply an example of how a non-default deconvolution could be employed.
 
 # Docker Files
-Some resources require docker/singularity images (such as `resources.ashs.hippseg`). The dockerfile used to create the image, and any scripts that serve as a resource/entrypoint in the image are kept in `dockerfiles` for consistency and transparency.
+Some resources require docker/singularity images (such as `resources.ashs.hippseg`). The dockerfile used to create the image, and any scripts that serve as a resource/entrypoint in the image are kept in `dockerfiles` so this project is self-contained.
 
 # Documentation
 The numpy docstring format is employed in all scripts, and sphinx, via napoleon, is used to generate documentation files in docs. Some modules have extra formatting that may not entirely comply to numpy format, this is for compatibility with sphinx-readthedocs.io generation.
