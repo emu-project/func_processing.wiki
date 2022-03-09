@@ -3,7 +3,7 @@ Under construction. A description of the workflows.
 # Description
 Workflow modules coordinate the various resource modules to construct the actual pipeline used on MRI data. Currently three workflows exist, one for controlling AFNI resources, one for ASHS, and one for refacing T1w files (for NDA submissions). It is planned to add workflows for FreeSurfer and fMRIprep.
 
-ASHS and reface modules/pipelines are simply a call for their respective resource module, but despite their redundancy are included here for project consistency.
+ASHS and reface modules/pipelines are simply a call for their respective resource module, but are included here despite their redundancy for project consistency.
 
 Detailed descriptions are available [here](https://func-processing.readthedocs.io/en/latest/), assuming sphinx is cooperative.
 
@@ -37,3 +37,8 @@ A seed-based correlation matrix (Z-transformed) will be generated from the proje
 First a group gray matter intersection mask is constructed. This is the product of (a) every participants EPI-T1w intersection mask with (b) a template gray matter mask. This helps constrain analyses to only gray matter regions for which meaningful signal exists across all participants.
 
 Next, an "A vs not-A" test is conducted via 3dttest++ (using the ETAC updates). This will test at various p-values and conduct noise simulations to arrive at the ideal FWE=0.05. Recommendations are to let ETAC manage blurring, so if you follow this don't blur as part of the pre-processing. Updates to resource.afni.group.resting_etac could update this test for other hypotheses.
+
+## Task group analysis: control_task_group
+As in control_resting_group, first a group gray matter intersection mask is constructed. This mask is then used to limit the number of voxels being tested to those that are relevant, which helps constrain the multiple comparison correction.
+
+An "A vs B" test will then be conducted with ETAC methods via 3dttest++. Behaviors A and B will be supplied by the list "beh_list", and the module will identify the appropriate sub-bricks for the corresponding behaviors in each subject's deconvolved file for 3dttest++ inclusion, and only subjects with both behaviors will be included in the model.
