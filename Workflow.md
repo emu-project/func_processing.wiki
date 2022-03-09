@@ -27,3 +27,6 @@ Both task and resting state pipelines use control_preproc (hence the option to b
 Task-based deconvolution is available via this function. By default, regressors will consist of unique behaviors for the session/task, referencing the BIDS foo_events.tsv available for each run. User-specified timing files can be injected via the "decon_plan" option, see the function notes. An example of such an injection can be found in the qc directory (no_valence).
 
 Currently, a stripped-down version of 3dDeconvolve is supported, with a default duration (2s) and two gamma basis function. Future updates to resources.afni.deconvolve may increase the flexibility of this workflow. 3dDeconvolve is used to generate the deconvolution matrices, and deconvolution is accomplished via 3dREMLfit.
+
+## Resting state regression: control_resting
+
