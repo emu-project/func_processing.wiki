@@ -11,3 +11,8 @@ checks.py only orients to participants who have not been excluded or withdrawn, 
 **Note** -- checks.py only checks blank fields, only appends. In this way you can index partial datasets in two locations (HPC, NAS) and have one comprehensive file. This note is particularly relevant when new fields are added to logs/completed_preprocessing.tsv, requiring a new dataframe to be generated.
 
 Finally, as a special feature, the module resources.reports.check_complete.check_preproc can also be used to check if a single subject has all the required data. The report will be reflected in an updated logs/completed_preprocessing.tsv. Maybe this is useful?
+
+## Usage
+Usage ought to be quite simple, the only required argument [-t] needing a personal access token to github.com/emu-project (for cloning pseudo_guid_list.csv as well as managing logs/completed_preprocessing.tsv). It is recommended to set the PAT as a global variable in your environment for ease of use. The [-p] option will also be useful for deciding which directory to index.
+
+`python checks.py -t $TOKEN_GITHUB_EMU`
