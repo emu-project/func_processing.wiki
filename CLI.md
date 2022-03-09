@@ -49,10 +49,10 @@ sbatch --job-name=runAshs \
 # Refacing - reface.py
 Controlling AFNI's `@afni_refacer_run` is accomplished through `reface.py`. All refacing methods (deface, reface, reface_plus) are supported via the `method` option (default=reface). The works steps are as follows:
 
-* First, this script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
-* Second, determine which potential subjects have a T1-weighted file but not a refaced file.
-* Third, for each subject in a batch of size N, the script will then submit a `workflow.control_reface`. This is accomplished via the `submit_jobs` function.
-* Fourth, output is saved to project directory `derivatives/<reface>`.
+1. This script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
+1. Determine which potential subjects have a T1-weighted file but not a refaced file.
+1. For each subject in a batch of size N, the script will then submit a `workflow.control_reface`. This is accomplished via the `submit_jobs` function.
+1. Output is saved to project directory `derivatives/<reface>`.
 
 ## Usage
 Submit an sbatch job, capture the stdout/err in logs. Passing the path to the code directory is required.
@@ -73,11 +73,11 @@ sbatch --job-name=runReface \
 # AFNI subject task - afni_task_subj.py
 Extra pre-processing steps not done by fMRIprep, as well as a setup for an AFNI-style deconvolution, are conducted by `afni_task_subj.py`. Steps are as follow:
 
-* First, this script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
-* Second, determine whether a `decon_plan` has been supplied, and if so read in the json
-* Third, determine which subjects have fMRIprep output AND are missing an eroded white matter mask, session-task intersection mask, session-task scaled files, and/or the intended deconvolution file.
-* Fourth, for each subject in a batch of size N, the script will then submit a `workflow.control_afni.control_preproc` to build `afni_data`, and also `workflow.control_afni.control_deconvolution`. This is accomplished via the `submit_jobs` function.
-* Fifth, certain output is saved to project directory `derivatives/afni`, and housekeeping is conducted (see `submit_jobs`).
+1. This script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
+1. Determine whether a `decon_plan` has been supplied, and if so read in the json
+1. Determine which subjects have fMRIprep output AND are missing an eroded white matter mask, session-task intersection mask, session-task scaled files, and/or the intended deconvolution file.
+1. For each subject in a batch of size N, the script will then submit a `workflow.control_afni.control_preproc` to build `afni_data`, and also `workflow.control_afni.control_deconvolution`. This is accomplished via the `submit_jobs` function.
+1. Certain output is saved to project directory `derivatives/afni`, and housekeeping is conducted (see `submit_jobs`).
 
 Naming conventions largely follow the BIDS specification, but some AFNI-esque filenames are also employed.
 
@@ -103,10 +103,10 @@ sbatch --job-name=runAfniTask \
 # AFNI subject resting - afni_resting_subj.py
 Extra pre-processing steps not done by fMRIprep, as well as a setup for an AFNI-style resting state regression, are conducted by `afni_resting_subj.py`. Steps are as follow:
 
-* First, this script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
-* Second, determine which subjects have fMRIprep output AND are missing an eroded white matter mask, session-task intersection mask, session-task scaled files, and/or the intended correlation matrix.
-* Third, for each subject in a batch of size N, the script will then submit a `workflow.control_afni.control_preproc` to build `afni_data`, and also `workflow.control_afni.control_resting`. This is accomplished via the `submit_jobs` function.
-* Fifth, certain output is saved to project directory `derivatives/afni`, and housekeeping is conducted (see `submit_jobs`).
+1. This script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
+1. Determine which subjects have fMRIprep output AND are missing an eroded white matter mask, session-task intersection mask, session-task scaled files, and/or the intended correlation matrix.
+1. For each subject in a batch of size N, the script will then submit a `workflow.control_afni.control_preproc` to build `afni_data`, and also `workflow.control_afni.control_resting`. This is accomplished via the `submit_jobs` function.
+1. Certain output is saved to project directory `derivatives/afni`, and housekeeping is conducted (see `submit_jobs`).
 
 Naming conventions largely follow the BIDS specification, but some AFNI-esque filenames are also employed.
 
@@ -124,4 +124,33 @@ sbatch --job-name=runAfniRest \
     --qos=pq_madlab \
     afni_resting_subj.py \
     -c $code_dir
+```
+
+# AFNI group task - afni_task_group.py
+Group pairwise comparisons are conducted via 3dttest++ implementation of Equitable Thresholding and Clustering. The steps employed are as follows:
+
+1. This script will read in `logs/completed_preprocessing.tsv` and from that dataframe make a list of potential subjects.
+1. Determine which subjects have both an EPI-anat intersection mask and a deconvolved file.
+1. Submit the group-level module `workflow.control_afni.control_task_group`. This is accomplished via the `submit_jobs` function.
+1. Output is saved to project directory `derivatives/afni/analyses`.
+
+## Usage
+Submit an sbatch job, capture the stdout/err in logs. The `--blur` option should be identical to that used in `cli/afni_task_subj.py`. Specifying the code directory, session, task, decon filename, and list of behaviors is required.
+
+```
+code_dir="$(dirname "$(pwd)")"
+
+sbatch --job-name=runTaskGroup \
+    --output=${code_dir}/logs/runAfniTaskGroup_log \
+    --mem-per-cpu=4000 \
+    --partition=IB_44C_512G \
+    --account=iacc_madlab \
+    --qos=pq_madlab \
+    afni_task_group.py \
+    --blur \
+    -c $code_dir \
+    -s ses-S1 \
+    -t task-study \
+    -d decon_task-study_UniqueBehs_stats_REML+tlrc \
+    -b neg neu
 ```
