@@ -9,7 +9,7 @@ Under construction.
 
 # Detailed pages
 
-* CLI
+* [CLI](https://github.com/emu-project/func_processing/wiki/CLI)
 
 * [Logs](https://github.com/emu-project/func_processing/wiki/Logs)
 
