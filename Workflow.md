@@ -31,4 +31,6 @@ Currently, a stripped-down version of 3dDeconvolve is supported, with a default 
 ## Resting state regression: control_resting
 The bolus of the resting state pipeline involves setting up for and projecting a correlation matrix. First a principal components analysis is conducted to identify the CSF timeseries. Next a deconvolution is employed, utilizing only nuissance regressors (polynomials, motion, and CSF timeseries), to produce "cleaned" signal (which actually [obviously?] loads on the model residual). Finally, two correlation projections are supported, traditional and anaticor (default). If anaticor is selected an eroded white matter mask is generated from which another nuissnace timeseries is extracted and incorporated into the regression projection. Additionally, this workflow also produces metrics of TSNR, GCOR, and total noise estimations.
 
-A seed-based correlation matrix (Z-transformed) will be generated from the projected regression matrix above. Currently only a coordinate based seed is supported, but resources.afni.process.resting_seed could be update to accept an ROI mask.
+A seed-based correlation matrix (Z-transformed) will be generated from the projected regression matrix above. Currently only a coordinate-based seed is supported, but resources.afni.process.resting_seed could be update to accept an ROI mask.
+
+## Resting group analysis: control_resting_group
