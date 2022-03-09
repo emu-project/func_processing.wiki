@@ -109,3 +109,19 @@ Extra pre-processing steps not done by fMRIprep, as well as a setup for an AFNI-
 * Fifth, certain output is saved to project directory `derivatives/afni`, and housekeeping is conducted (see `submit_jobs`).
 
 Naming conventions largely follow the BIDS specification, but some AFNI-esque filenames are also employed.
+
+## Usage
+Submit an sbatch job, capture the stdout/err in logs. Specifying the code directory is required, and `--blur` not recommended.
+
+```
+code_dir="$(dirname "$(pwd)")"
+
+sbatch --job-name=runAfniRest \
+    --output=${code_dir}/logs/runAfniRest_log \
+    --mem-per-cpu=4000 \
+    --partition=IB_44C_512G \
+    --account=iacc_madlab \
+    --qos=pq_madlab \
+    afni_resting_subj.py \
+    -c $code_dir
+```
