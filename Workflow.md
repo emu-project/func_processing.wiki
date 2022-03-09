@@ -41,4 +41,4 @@ Next, an "A vs not-A" test is conducted via 3dttest++ (using the ETAC updates). 
 ## Task group analysis: control_task_group
 As in control_resting_group, first a group gray matter intersection mask is constructed. This mask is then used to limit the number of voxels being tested to those that are relevant, which helps constrain the multiple comparison correction.
 
-An "A vs B" test will then be conducted with ETAC methods via 3dttest++. Behaviors A and B will be supplied by the list "beh_list", and the module will identify the appropriate sub-bricks for the corresponding behaviors in each subject's deconvolved file for 3dttest++ inclusion, and only subjects with both behaviors will be included in the model.
+An "A vs B" test will then be conducted with ETAC methods via 3dttest++. Behaviors A and B will be supplied by the list "beh_list", and the module will identify the appropriate sub-bricks for the corresponding behaviors in each subject's deconvolved file for 3dttest++ inclusion, and only subjects with both behaviors will be included in the model. Again, this could be updated in resources.afni.group.task_etac.
