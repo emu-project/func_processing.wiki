@@ -79,3 +79,24 @@ Extra pre-processing steps not done by fMRIprep, as well as a setup for an AFNI-
 * Fourth, determine which subjects are missing an eroded white matter mask, session-task intersection mask, session-task scaled files, and/or the intended deconvolution file.
 * Fifth, for each subject in a batch of size N, the script will then submit a `workflow.control_afni.control_preproc` to build `afni_data`, and also `workflow.control_afni.control_deconvolution`. This is accomplished via the `submit_jobs` function.
 * Sixth, certain output is saved to project directory `derivatives/afni`, and housekeeping is conducted (see `submit_jobs`).
+
+Naming conventions largely follow the BIDS specification, but some AFNI-esque filenames are also employed.
+
+## Usage
+Submit an sbatch job, capture the stdout/err in logs. Specifying the session, task, and code directory is required.
+
+```
+code_dir="$(dirname "$(pwd)")"
+
+sbatch --job-name=runAfniTask \
+    --output=${code_dir}/logs/runAfniTask_log \
+    --mem-per-cpu=4000 \
+    --partition=IB_44C_512G \
+    --account=iacc_madlab \
+    --qos=pq_madlab \
+    afni_task_subj.py \
+    -s ses-S2 \
+    -t task-test \
+    -c $code_dir \
+    --blur
+```
