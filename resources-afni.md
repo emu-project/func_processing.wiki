@@ -55,4 +55,4 @@ The `regress_resting` function is used to project a regression matrix for restin
 
 First, a principal components analysis is conducted on an eroded CSF mask in order to identify a nuissance time series. Second, a deconvolution via `3dDeconvolve` is conducted. Here, only the censor file and nuissance regressors (CSF timeseries, mean motion, derivative motion) are included in the model, and so `3dDeconvolve` is actually being used to "clean" the data, producing a set of nuissance models on the main output file (foo_stats+tlrc) and the remaining "clean" data as a residual (foo_errts+tlrc). As in `write_decon`, the deconvolution command is written as a shell script to the participant's `func` directory for review.
 
-Third,
+Third, the "no censor" matrix is used to project a correlation matrix using the pre-processed (scaled) EPI file as input. By default, the function will use the "anaticor" method, where the time series of an eroded white matter mask will be included in the projection as a nuissance regressor.
