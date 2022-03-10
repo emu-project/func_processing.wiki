@@ -16,3 +16,10 @@ For instance:
 }
 ```
 uses the key `ashs` to search for data in `derivatives/ashs`. The value of `ashs` is a list of 2 tuples. The first tuple `("ashs_L", "left_lfseg_corr_usegray")` will make a column in `logs/completed_preprocessing.tsv` called `ashs_L`, and `left_lfseg_corr_usegray` will be used by `glob` to identify the output of the ASHS workflow.
+
+The list `col_names` is also specified by the researcher, and contains the tuple[0] values. This is used when generating new dataframes.
+
+Next, the dataframe returned by `clone_guid` is used to make a list of subjects, not including an participants who have been excluded or withdrawn consent. The previous `logs/completed_preprocessing.tsv` is loaded as a dataframe (or a new one is generated, according to the `new_df` value), and, using the subject, list, the completed_preprocessing dataframe is iterated through, using the tuple[0] values to determine the column index and the subject identifier the row index. If a cell does not have a value, the script will then search in the appropriate derivatives value to match the tuple[1] value. If this occurs, the cell of the subject row and tuple[0] column is updated with the write date of the file.
+
+New participants will be added to the dataframe, and the dataframe will be sorted by subject IDs. To maintain versions, the script starts by initiating a git pull of `logs/completed_preprocessing.tsv`, and after updating the log will git add/commit/push the same.
+
