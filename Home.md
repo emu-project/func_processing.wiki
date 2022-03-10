@@ -13,6 +13,6 @@ Under construction.
 
 * [Logs](https://github.com/emu-project/func_processing/wiki/Logs)
 
-* Resources
+* [Resources](https://github.com/emu-project/func_processing/wiki/Resources)
 
 * [Workflow](https://github.com/emu-project/func_processing/wiki/Workflow)
