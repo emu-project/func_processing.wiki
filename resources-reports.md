@@ -1,9 +1,11 @@
-Under construction. Description of reports.
+### Description
 
 The sub-package `reports` contains the single module `check_complete` which consists of two functions: `clone_guid` and `check_preproc`.
 
+### clone_guid
 `clone_guid` is used to clone the `pseudo_guid_list.csv` from the private repository github.com/data_pulling.git. This csv file contains subject identifiers, NDA guid keys, consent information, and extra notes. `clone_guid` returns the csv as a dataframe.
 
+### check_preproc
 `check_preproc` is the function that is called by the script `cli/checks.py`. It contains the dictionary `expected_dict` that is specified by the researcher; this dictionary contains keys corresponding to derivatives sub-directories (e.g. ashs, afni), and the value of each key is a list of tuples. Tuple[0] is used to create the column names of `logs/completed_preprocessing.tsv`, and tuple[1] is a unique string that is used by `glob` to find a single file.
 
 For instance: 
