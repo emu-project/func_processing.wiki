@@ -2,7 +2,7 @@
 This project was written for processing functional MRI (EPI) data for the EMU project. Specifically, the project currently supports task and resting state EPI analyses, de/refacing of T1w files, and automated hippocampal subfield segmentation. Each pipeline is organized within a workflow which manage the various resources, and these workflows are written to be run on the HPC.
 
 # Packages
-Generally, this project is organized around two main packages, `workflow` and `resources`. The `workflow` modules manage the `resource` package, and the user is intended to control the `workflow` from the set of scripts found in `cli`. The `resource` package contains sub-packages, one for each type of software employed. Currently, there are sub-packages for AFNI, ASHS, and an extra package for reports. Future development incorporating FreeSurfer and fMRIprep is planned, and respective packages should be made as sub-packages of resources.
+Generally, this project is organized around two main packages, `workflow` and `resources`. The `workflow` modules manage the `resource` package, and the user is intended to control the `workflow` from the set of scripts found in `cli`. The `resource` package contains sub-packages, one for each type of software employed. Currently, there are sub-packages for AFNI, ASHS, FreeSurfer, fMRIprep and an extra package for reports.
 
 Likewise, a unique `workflow` module exists for each type of analysis. For example, the `control_afni` module controls all AFNI resources for subject task and RS pipelines as well as group-level analyses.
 
