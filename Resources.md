@@ -7,4 +7,5 @@ Detailed ReadTheDocs available [here](https://func-processing.readthedocs.io/en/
 Resources sub-packages:
 * [afni](https://github.com/emu-project/func_processing/wiki/resources-afni)
 * [ashs](https://github.com/emu-project/func_processing/wiki/resources-ashs)
+* [fmriprep](https://github.com/emu-project/func_processing/wiki/resources-fmriprep)
 * [reports](https://github.com/emu-project/func_processing/wiki/resources-reports)
