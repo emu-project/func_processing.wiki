@@ -82,6 +82,7 @@ Submit an sbatch job, capture the stdout/err in logs. Specifying the code direct
 
 ```
 code_dir="$(dirname "$(pwd)")"
+
 sbatch --job-name=runPrep \
     --output=${code_dir}/logs/runPrep_log \
     --mem-per-cpu=4000 \
