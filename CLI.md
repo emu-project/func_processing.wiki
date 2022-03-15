@@ -1,5 +1,5 @@
 # Description
-The `cli` section is the entrypoint for those who wish to control the workflows (and therefore the resources) from the command line. Each script (save one) corresponds to a separate pipeline, will self orient, and submit a specified number of jobs to the `slurm` scheduler. For each of the pipeline scripts, a scheduled coordinator job determines which participants to submit work for, and then a parent job is submitted for each subject that meets the criteria. A default number of participants (n=8) are submitted at a time, to avoid hogging resources.
+The `cli` section is the entrypoint for those who wish to control the workflows (and therefore the resources) from the command line. Each script (save one) corresponds to a separate pipeline, will self orient, and submit a specified number of jobs to the `slurm` scheduler. For each of the pipeline scripts, a scheduled coordinator job determines which participants to submit work for, and then a parent job is submitted for each subject that meets the criteria. A default number of participants (n=8) are submitted at a time, to avoid hogging resources. Finally, intermediates can be kept via the [--keep-interm] option for the subject-level scripts.
 
 # Checks - checks.py
 Rather than corresponding to a dedicated pipeline, `checks.py` is a preparatory script. This script will check the state of the specified project directory against a dictionary of expected files in order to generate `logs/completed_preprocessing.tsv`. The remaining scripts orient with tsv output. `checks.py` is written to be executed both locally, to index data found on the NAS, and remotely, to index data found on the HPC. Each execution initiates a `git pull`, then the completed_preprocessing.tsv is updated, and the script concludes with a `git commit and push`. In this way, the GitHub repo can serve as the go-between for the NAS and HPC. The value of each cell is the timestamp from when the detected file was generated.
@@ -65,6 +65,30 @@ sbatch --job-name=runReface \
     --account=iacc_madlab \
     --qos=pq_madlab \
     reface.py \
+    -c $code_dir
+```
+
+# fMRIprep - fmriprep.py
+Take data from `dset` and produce `freesurfer` and `fmriprep` derivatives. This work is a precursor to the various AFNI workflows (below). Steps are as follow:
+
+1. Update the templateflow directory in `/scratch` to combat the purge.
+1. Determine which participants in `dset` do not have the pre-processed T1-weighted file output by fMRIprep.
+1. Submit `workflow.control_fmriprep` for a batch of said subjects.
+
+Output will be saved to the respective derivatives folder in the project directory.
+
+## Usage
+Submit an sbatch job, capture the stdout/err in logs. Specifying the code directory is required.
+
+```
+code_dir="$(dirname "$(pwd)")"
+sbatch --job-name=runPrep \
+    --output=${code_dir}/logs/runPrep_log \
+    --mem-per-cpu=4000 \
+    --partition=IB_44C_512G \
+    --account=iacc_madlab \
+    --qos=pq_madlab \
+    fmriprep.py \
     -c $code_dir
 ```
 
