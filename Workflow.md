@@ -11,6 +11,9 @@ Automated segmentation of hippocampal subfields for a single subject is controll
 # Reface workflow: control_reface
 This workflow supports defacing, refacing (default), or reface_plus (so special) of T1w files. We currently do not incorporate de/re/plus facing in our pre-processing pipelines, hence the separate workflow, but reface T1w files for NDA hosting.
 
+# fMRIprep workflow: control_fmriprep
+The `control_fmriprep` workflow has three main sections. First, data is copied from `dset` to `/scratch` due to read/write issues. This is done on scheduled resources to avoid "researcher wait time". Second, FreeSurfer is conducted, if the output does not already exist, via the `resources.fmriprep.preprocess.run_freesurfer` module. If this is successful, a singularity file (sif) of fMRIprep is used to pre-process participant structural and functional data via `resources.fmriprep.preprocess.run_fmriprep`.
+
 # AFNI workflow: control_afni
 A number of AFNI-based pipelines are available in this workflow module, both for single-subject and group-level analyses and also for task-based and resting state analyses. The various pipelines use fMRIprep to do the initial pre-processing, but then AFNI takes over for some additional steps in preparation for the AFNI-based deconvolution. BIDS formatting and file names are assumed and largely employed, but some reversion to AFNI naming convention occurs.
 
