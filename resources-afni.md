@@ -70,4 +70,4 @@ The `int_mask` function constructs a group-level gray matter intersection mask. 
 ## resting_etac
 The `resting_etac` function constructs an "A vs not-A" comparison, or a test against zero. Z-transformed correlation matrices are used as input, and analyses are constrained to gray matter voxels via the group-level gray matter intersection mask (above). With ETAC (equitable thresholding and clustering), a variety of p-value threshold are used in order to detect both large clusters of a "smaller" statistic and smaller clusters with a "larger" statistic. Here, default options are NN=2, two-sided, p-values = .01, .005, .002, .0001. 
 
-TBC
+Additionally, a number of blurs/smooths are supported by ETAC. It is recommended the blurring be conducted by ETAC if it is planned to blur your data. Here, two blur sizes are hardcoded, 4 and 8, and these are selected used if data was not blurred as part of pre-processing. A script is written to the `analyses` directory for review.
