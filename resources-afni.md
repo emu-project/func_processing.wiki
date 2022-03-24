@@ -117,3 +117,7 @@ The `blur_epi` function is an optional function used to blur or smooth EPI data.
 The `reface` function is not incorporated in the data processing stream, but is instead used to anonymize T1-weighted files that will be hosted. This function supports defacing, refacing, and "refacing_plus" methods of dealing with face information via AFNI's drive `@afni_refacer_run`. Refacing is the default usage. Instead of writing output to `project_dir/derivatives/afni`, these output will be written to `project_dir/derivatives/<reface_method>`.
 
 ## resting_seed
+The `resting_seed` function creates a seed of size `-srad 2` from supplied coordinates in MNI space. It then extracts the averaged timeseries for the seed. Next, a correlation matrix of resting state data with the averaged seed timeseries is produced via `3dTcorr1D`, and this correlation matrix is converted for group-level testing via Fisher's Z-transform.
+
+## resting_metrics
+A series of metrics for resting state data are calculated via the `resting_metrics` function, because I felt nice. These include total SNR, global correlation, and Monte Carlo simulations of spurious clusters (ACF method).
