@@ -1,5 +1,3 @@
-Under construction. A description of afni resources.
-
 # Description
 The sub-package `afni` contains a number of modules:
 
