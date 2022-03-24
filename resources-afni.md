@@ -97,3 +97,23 @@ The function `make_minimum_masks` constructs a simple binary mask for voxels whi
 
 # Motion
 The `motion` module contains the single function `mot_files` used to make the various motion files required by `3dDeconvolve`. Using the fMRIprep confounds tsv file, the mean and derivative motion columns for 6dof are extracted as `pandas` dataframes. Mean and derivative motion columns are merely concatenated across runs and then written to `1D` files for use with the `-ortvec` option. For censoring, fMRIprep records each motion event as a 1 in a unique binary column. These columns are extracted as their own dataframe and then summed in order to get a single column of volumes that require censoring. The values are inverted (0 = censor, 1 = good data), and volumes that precede a motion event are also excluded. The column is then written as the motion censor binary vector required by `3dDeconvolve`. Finally, the binary values are re-inverted (verted?) to produce a binary vector (0 = good data, 1 = censor) for potential use as a baseline regressor. An `info_<task>_censored_volumes.json` file is written to the subject's directory which records the number of volumes excluded due to motion.
+
+# Process
+The `process` module contains functions that work with manipulating/processing MRI data. The functions are:
+
+* blur_epi
+* scale_epi
+* reface
+* resting_seed
+* resting_metrics
+
+## blur_epi
+The `blur_epi` function is an optional function used to blur or smooth EPI data. It is recommended for task-based analyses where ETAC is not employed as the group-level test (let ETAC control blurring). This function will calculated 1.5 x voxel size (dimension K), rounded up to the nearest integer for use as a FWHM Gaussian kernel. Each pre-processed EPI run data will be blurred by said kernel.
+
+## scale_epi
+`scale_epi` will scale the timeseries of each voxel such that it is centered at the "MRI unit" of 100. This is done individually for each run.
+
+## reface
+The `reface` function is not incorporated in the data processing stream, but is instead used to anonymize T1-weighted files that will be hosted. This function supports defacing, refacing, and "refacing_plus" methods of dealing with face information via AFNI's drive `@afni_refacer_run`. Refacing is the default usage. Instead of writing output to `project_dir/derivatives/afni`, these output will be written to `project_dir/derivatives/<reface_method>`.
+
+## resting_seed
