@@ -15,7 +15,7 @@ Users can control the `workflow` package, and therefore the various resources, v
 Batches of jobs can be scheduled via scripts in `cron`, which will control `cli`. These are currently outdated but left as examples.
 
 # Quality Checks
-Files and scripts needed for tests and quality checks are found in `tests` and `qc`, respectively. The `tests` directory is outdated. Future unit and workflow tests should go here. Quality checks (`qc`) were used in pipeline validation, and also supply an example of how a non-default deconvolution could be employed.
+Files and scripts needed for quality checks are found in `qc`. Quality checks were used in pipeline validation for non-default options, and also supply an example of how a non-default deconvolution could be employed.
 
 # Docker Files
 Some resources require docker/singularity images (such as `resources.ashs.hippseg`). The dockerfile used to create the image, and any scripts that serve as a resource/entrypoint in the image are kept in `dockerfiles` so this project is self-contained.
