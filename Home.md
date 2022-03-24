@@ -1,5 +1,3 @@
-Under construction. 
-
 # Main pages
 
 * [General Structure](https://github.com/emu-project/func_processing/wiki/General-Structure): A bird's-eye view of the project organization.
