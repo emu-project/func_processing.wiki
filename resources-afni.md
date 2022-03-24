@@ -78,3 +78,19 @@ Additionally, a number of blurs/smooths are supported by ETAC. It is recommended
 
 ## task_etac
 `task_etac` first determines which participants have both of the supplied behaviors, and determines which sub-brick of the deconvolved file was assigned the behavior coefficient. Next, and "A vs B" paired `3dttest++` command is constructed, using the group gray matter intersection mask, noise simulations, and the same ETAC options as `resting_etac`. The command is written as a shell script to the output directory for researcher review, and finally the command is executed is the output is not detected.
+
+# Masks
+The `masks` module currently contains three functions used for construct anatomic and functional masks:
+
+* make_intersection_mask
+* make_tissue_masks
+* make_minimum_masks
+
+## make_intersection_mask
+`make_intersection_mask` constructs a binary mask of voxels where (a) sufficient fMRI signal is detected and (b) where an anatomic mask occurs. First, `3dAutomask` is used to detect regions of >minimum EPI signal for each run, and default options are supplied for future utility. Next, these run EPI masks are used to construct a `union` mask, or mask of voxels which contained sufficient EPI signal across all runs (this could be made more liberal via the `-frac` option, but fMRI does not need to be more liberal). Finally this unionized EPI mask is multiplied by the brain mask to construct an EPI-anatomy intersection mask.
+
+## make_tissue_masks
+Construct ATROPOS-class tissue masks, particularly for white matter and CSF via `make_tissue_masks`. First, start by thresholding the probabilistic fMRIprep tissue amsks (label-foo_probseg). Next erode the tissue masks via the `-dilate 1` option of `3dmask_tool`. It would be useful to check that the eroded CSF mask still contains voxels.
+
+## make_minimum_masks
+The function `make_minimum_masks` constructs a simple binary mask for voxels which contain >0 signal across all runs. This mask is used to avoid biasing the scaling step by a series of zeros.
