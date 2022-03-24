@@ -121,3 +121,15 @@ The `resting_seed` function creates a seed of size `-srad 2` from supplied coord
 
 ## resting_metrics
 A series of metrics for resting state data are calculated via the `resting_metrics` function, because I felt nice. These include total SNR, global correlation, and Monte Carlo simulations of spurious clusters (ACF method).
+
+# Submit
+The `submit` module contains two functions used for submitting sub-processes, because I cannot avoid writing `bash`, particularly with AFNI. It is mainly used by modules in the `afni` package, but also used by `resources.fmriprep.preprocess` and `resources.ashs.hipseg`. By default, both functions are hard-coded to load the modules `afni-20.2.06` and `c3d-1.0.0-gcc-8.2.0`, but others can be added (e.g. `resources.fmriprep.preprocess.run_freesurfer`).
+
+* submit_hpc_subprocess
+* submit_hpc_sbatch
+
+## submit_hpc_subprocess
+The function `submit_hpc_subprocess` submits `bash` syntax as a sub-process on the same scheduled resources as the parent job. `subprocess.wait()` is employed so the function returns stdout, stderr only once the process has finished.
+
+## submit_hpc_sbatch
+The function `submit_hpc_sbatch` schedules a child process via `sbatch`, and the option `--wait` is employed so stdout/err are only returned after the job has finished. Child job names will be titled "1234foo", with "foo" being a short description of the step, so they are easily identifiable from the parent job (p1234). Stdout/err are named after the child job name, and saved to `out_dir`, usually the participants' working directory in `/scratch` or an `sbatch_out` directory within the subjects' session directory. Resource allotment is controlled via options. 
