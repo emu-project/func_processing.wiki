@@ -6,7 +6,7 @@ Generally, this project is organized around two main packages, `workflow` and `r
 
 Likewise, a unique `workflow` module exists for each type of analysis. For example, the `control_afni` module controls all AFNI resources for subject task and RS pipelines as well as group-level analyses.
 
-Package documentation can be found [here](https://func-processing.readthedocs.io/en/latest/), assuming sphinx is cooperative.
+Package documentation can be found here (TBD), assuming sphinx is cooperative.
 
 # User control
 Users can control the `workflow` package, and therefore the various resources, via command line interface (`cli`) scripts. A set of scripts are supplied for the various types of analyses currently supported. These scripts utilize the output of `checks.py` (`logs/completed_preprocessing.tsv`) to determine which subjects need which files; this dependency was made so files could be moved from the HPC to local storage. The script `checks.py` can be used both locally and remotely, and should be run to update the referenced log before every `cli` script execution. **That is, run `checks.py` before each new batch!** Finally, note that `checks.py` requires internet connectivity.
