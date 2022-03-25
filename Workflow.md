@@ -3,7 +3,7 @@ Workflow modules coordinate the various resource modules to construct the actual
 
 ASHS and reface modules/pipelines are simply a call for their respective resource module, but are included here despite their redundancy for project consistency.
 
-Detailed descriptions are available [here](https://func-processing.readthedocs.io/en/latest/), assuming sphinx is cooperative.
+Detailed descriptions are available [here](https://emu-func-processing.readthedocs.io/en/latest/), assuming sphinx is cooperative.
 
 # ASHS workflow: control_ashs
 Automated segmentation of hippocampal subfields for a single subject is controlled by `control_ashs.control_hippseg`. While not interacting with EPI data, these masks will likely be used to target HC subfield regions for functional analyses. Requires a singularity image of [this container](https://hub.docker.com/r/nmuncy/ashs). Final files are written to `project_dir/derivatives/ashs`.
