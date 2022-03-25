@@ -1,6 +1,6 @@
 The package `resources` is organized as a set of sub-packages, with sub-packages pertaining to the various types of software employed in the various pipelines. Currently, four main sub-packages exist: `afni`, `ashs`, `fmriprep`, and `reports`.
 
-ReadTheDocs available here (TBD), assuming sphinx is cooperative. Details and explanations of the `resources` sub-packages:
+ReadTheDocs available [here](https://emu-func-processing.readthedocs.io/en/latest/), assuming sphinx is cooperative. Details and explanations of the `resources` sub-packages:
 
 * [afni](https://github.com/emu-project/func_processing/wiki/resources-afni)
 * [ashs](https://github.com/emu-project/func_processing/wiki/resources-ashs)
